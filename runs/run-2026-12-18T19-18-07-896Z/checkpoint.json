@@ -1,0 +1,299 @@
+{
+  "runId": "run-2026-12-18T19-18-07-896Z",
+  "projectDir": "K:\\Flutter\\flutter-night-watch\\sample_app",
+  "startedAt": "2026-12-18T19:18:08.019Z",
+  "updatedAt": "2026-12-18T19:18:08.835Z",
+  "status": "completed",
+  "scoutResult": {
+    "agent": "scout",
+    "projectDir": "K:\\Flutter\\flutter-night-watch\\sample_app",
+    "scannedAt": "2026-12-18T19:18:08.017Z",
+    "stats": {
+      "totalFindings": 11,
+      "dartFilesScanned": 2,
+      "byCategory": {
+        "outdated_package": 3,
+        "todo": 1,
+        "deprecated_api": 2,
+        "print_call": 1,
+        "security_http_endpoint": 1,
+        "security_hardcoded_secret": 1,
+        "security_sensitive_print": 1,
+        "security_shared_prefs_token": 1
+      }
+    },
+    "findings": [
+      {
+        "id": "scout-001",
+        "category": "outdated_package",
+        "rule": "outdated-pub-package",
+        "severity": "high",
+        "file": "pubspec.yaml",
+        "line": 12,
+        "snippet": "http: ^0.13.5",
+        "message": "Package \"http\" (^0.13.5) is outdated; recommended >= ^1.2.0.",
+        "meta": {
+          "packageName": "http",
+          "currentVersion": "^0.13.5",
+          "recommendedVersion": "^1.2.0",
+          "isMajorUpgrade": true
+        }
+      },
+      {
+        "id": "scout-002",
+        "category": "outdated_package",
+        "rule": "outdated-pub-package",
+        "severity": "medium",
+        "file": "pubspec.yaml",
+        "line": 13,
+        "snippet": "shared_preferences: ^2.0.15",
+        "message": "Package \"shared_preferences\" (^2.0.15) is outdated; recommended >= ^2.3.0.",
+        "meta": {
+          "packageName": "shared_preferences",
+          "currentVersion": "^2.0.15",
+          "recommendedVersion": "^2.3.0",
+          "isMajorUpgrade": false
+        }
+      },
+      {
+        "id": "scout-003",
+        "category": "outdated_package",
+        "rule": "outdated-pub-package",
+        "severity": "high",
+        "file": "pubspec.yaml",
+        "line": 14,
+        "snippet": "provider: ^5.0.0",
+        "message": "Package \"provider\" (^5.0.0) is outdated; recommended >= ^6.1.0.",
+        "meta": {
+          "packageName": "provider",
+          "currentVersion": "^5.0.0",
+          "recommendedVersion": "^6.1.0",
+          "isMajorUpgrade": true
+        }
+      },
+      {
+        "id": "scout-004",
+        "category": "todo",
+        "rule": "todo-comment",
+        "severity": "low",
+        "file": "lib/main.dart",
+        "line": 13,
+        "snippet": "// TODO: Add proper dark theme and routing configuration.",
+        "message": "TODO comment found: Add proper dark theme and routing configuration."
+      },
+      {
+        "id": "scout-005",
+        "category": "deprecated_api",
+        "rule": "deprecated-flutter-api",
+        "severity": "medium",
+        "file": "lib/main.dart",
+        "line": 18,
+        "snippet": "accentColor: Colors.amber,",
+        "message": "ThemeData.accentColor is deprecated; use colorScheme.secondary instead.",
+        "meta": {
+          "api": "ThemeData.accentColor",
+          "replacement": "colorScheme.secondary"
+        }
+      },
+      {
+        "id": "scout-006",
+        "category": "deprecated_api",
+        "rule": "deprecated-flutter-api",
+        "severity": "medium",
+        "file": "lib/main.dart",
+        "line": 35,
+        "snippet": "child: RaisedButton(",
+        "message": "RaisedButton is deprecated in Flutter; use ElevatedButton instead.",
+        "meta": {
+          "api": "RaisedButton",
+          "replacement": "ElevatedButton"
+        }
+      },
+      {
+        "id": "scout-007",
+        "category": "print_call",
+        "rule": "avoid-print",
+        "severity": "low",
+        "file": "lib/main.dart",
+        "line": 37,
+        "snippet": "print('Sign-in button tapped');",
+        "message": "Avoid print() calls in production Flutter code."
+      },
+      {
+        "id": "scout-008",
+        "category": "security_http_endpoint",
+        "rule": "insecure-http-endpoint",
+        "severity": "high",
+        "file": "lib/services/auth_service.dart",
+        "line": 5,
+        "snippet": "static const String baseUrl = 'http://api.example.com/v1';",
+        "message": "Insecure plain http:// endpoint \"http://api.example.com/v1\" detected; use https://.",
+        "meta": {
+          "url": "http://api.example.com/v1"
+        }
+      },
+      {
+        "id": "scout-009",
+        "category": "security_hardcoded_secret",
+        "rule": "hardcoded-secret",
+        "severity": "high",
+        "file": "lib/services/auth_service.dart",
+        "line": 6,
+        "snippet": "static const String apiToken = 'DEMO_TOKEN_PLACEHOLDER';",
+        "message": "Hardcoded secret or token literal detected; move to environment/config.",
+        "meta": {
+          "literalValue": "DEMO_TOKEN_PLACEHOLDER"
+        }
+      },
+      {
+        "id": "scout-010",
+        "category": "security_sensitive_print",
+        "rule": "sensitive-data-in-log",
+        "severity": "high",
+        "file": "lib/services/auth_service.dart",
+        "line": 15,
+        "snippet": "print('Login response for $email with token: $apiToken');",
+        "message": "Sensitive data may be exposed via print/log output."
+      },
+      {
+        "id": "scout-011",
+        "category": "security_shared_prefs_token",
+        "rule": "token-in-shared-preferences",
+        "severity": "high",
+        "file": "lib/services/auth_service.dart",
+        "line": 19,
+        "snippet": "await prefs.setString('auth_token', apiToken);",
+        "message": "Token/credential \"auth_token\" stored in SharedPreferences; use flutter_secure_storage instead.",
+        "meta": {
+          "key": "auth_token"
+        }
+      }
+    ]
+  },
+  "processedIds": [
+    "scout-001",
+    "scout-002",
+    "scout-003",
+    "scout-004",
+    "scout-005",
+    "scout-006",
+    "scout-007",
+    "scout-008",
+    "scout-009",
+    "scout-010",
+    "scout-011"
+  ],
+  "results": [
+    {
+      "findingId": "scout-001",
+      "category": "outdated_package",
+      "file": "pubspec.yaml",
+      "line": 12,
+      "classification": "risky",
+      "status": "risky",
+      "action": "report_only",
+      "detail": "Major package upgrade may introduce breaking API changes."
+    },
+    {
+      "findingId": "scout-002",
+      "category": "outdated_package",
+      "file": "pubspec.yaml",
+      "line": 13,
+      "classification": "risky",
+      "status": "risky",
+      "action": "report_only",
+      "detail": "Package upgrade requires pub get and compatibility verification."
+    },
+    {
+      "findingId": "scout-003",
+      "category": "outdated_package",
+      "file": "pubspec.yaml",
+      "line": 14,
+      "classification": "risky",
+      "status": "risky",
+      "action": "report_only",
+      "detail": "Major package upgrade may introduce breaking API changes."
+    },
+    {
+      "findingId": "scout-004",
+      "category": "todo",
+      "file": "lib/main.dart",
+      "line": 13,
+      "classification": "risky",
+      "status": "risky",
+      "action": "report_only",
+      "detail": "TODO comments require developer context and should not be auto-resolved."
+    },
+    {
+      "findingId": "scout-005",
+      "category": "deprecated_api",
+      "file": "lib/main.dart",
+      "line": 18,
+      "classification": "risky",
+      "status": "risky",
+      "action": "report_only",
+      "detail": "Replacing deprecated Flutter widgets/theme APIs may affect UI layout or behavior."
+    },
+    {
+      "findingId": "scout-006",
+      "category": "deprecated_api",
+      "file": "lib/main.dart",
+      "line": 35,
+      "classification": "risky",
+      "status": "risky",
+      "action": "report_only",
+      "detail": "Replacing deprecated Flutter widgets/theme APIs may affect UI layout or behavior."
+    },
+    {
+      "findingId": "scout-007",
+      "category": "print_call",
+      "file": "lib/main.dart",
+      "line": 37,
+      "classification": "safe",
+      "status": "fixed",
+      "action": "remove_print_call",
+      "detail": "Replaced print() call with a safe comment."
+    },
+    {
+      "findingId": "scout-008",
+      "category": "security_http_endpoint",
+      "file": "lib/services/auth_service.dart",
+      "line": 5,
+      "classification": "safe",
+      "status": "fixed",
+      "action": "upgrade_http_to_https",
+      "detail": "Upgraded http:// to https://."
+    },
+    {
+      "findingId": "scout-009",
+      "category": "security_hardcoded_secret",
+      "file": "lib/services/auth_service.dart",
+      "line": 6,
+      "classification": "safe",
+      "status": "fixed",
+      "action": "move_secret_to_env_placeholder",
+      "detail": "Moved hardcoded demo token literal to String.fromEnvironment config lookup."
+    },
+    {
+      "findingId": "scout-010",
+      "category": "security_sensitive_print",
+      "file": "lib/services/auth_service.dart",
+      "line": 15,
+      "classification": "safe",
+      "status": "fixed",
+      "action": "remove_sensitive_print",
+      "detail": "Replaced sensitive print() call with a safe comment."
+    },
+    {
+      "findingId": "scout-011",
+      "category": "security_shared_prefs_token",
+      "file": "lib/services/auth_service.dart",
+      "line": 19,
+      "classification": "risky",
+      "status": "risky",
+      "action": "report_only",
+      "detail": "Migrating token storage from SharedPreferences to flutter_secure_storage touches auth and persistence."
+    }
+  ],
+  "completedAt": "2026-12-18T19:18:08.834Z"
+}

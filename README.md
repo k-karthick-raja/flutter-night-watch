@@ -1,2 +1,59 @@
 # flutter-night-watch
+
 Two AI agents that check a Flutter project overnight for outdated packages, security risks and code issues, fix the safe ones, and leave an honest morning report.
+
+## Setup
+
+Requires **Node.js >= 22.18.0**.
+
+```sh
+npm install
+cp .env.example .env   # optional; starter deterministic checks need no API keys
+```
+
+## Run One Scan
+
+Scan the included `sample_app/`:
+
+```sh
+npm run scan
+```
+
+Or scan any Flutter project directory:
+
+```sh
+node src/cli.js path/to/flutter_app
+```
+
+Useful flags:
+- `--dry-run`: classify findings and generate the morning report without modifying files.
+- `--resume runs/<run-id>/checkpoint.json`: resume an interrupted run from the last saved finding without redoing finished work.
+
+Run tests:
+
+```sh
+npm test
+```
+
+## Architecture (In Simple Words)
+
+1. **Scout (`src/scout.js`)** — Reads `pubspec.yaml` and all `.dart` files using deterministic rules (no LLM calls needed). It flags:
+   - Outdated pub packages in `pubspec.yaml`
+   - `TODO` comments
+   - `print()` calls
+   - Deprecated Flutter APIs (`RaisedButton`, `FlatButton`, `WillPopScope`, `ThemeData.accentColor`, etc.)
+   - Four security patterns: hardcoded secrets/tokens, sensitive data in `print()`/logs, tokens stored in `SharedPreferences`, and plain `http://` endpoints.
+2. **Fixer (`src/fixer.js`)** — Classifies every finding as **safe** or **risky**:
+   - **Safe fixes** are applied automatically (removing sensitive or debug `print()` calls, upgrading `http://` to `https://`, moving a hardcoded demo secret to `String.fromEnvironment`).
+   - **Risky findings** (token storage migration, package upgrades, deprecated UI/theme APIs, TODOs) are reported only and never auto-modified.
+3. **Checkpointing (`src/checkpoint.js`)** — Saves `runs/<run-id>/checkpoint.json` atomically after every finding so an interrupted run can resume cleanly.
+4. **Omega Runtime & Memory (`src/orchestrator.js`)** — Hosts the run inside `@future-agi/omega-sdk`'s local governed harness (`defineHarness`) and records per-finding observations in `@future-agi/omega-memory` (`InMemoryMemoryStore`).
+5. **Logs & Morning Report (`src/logger.js`, `src/report.js`)** — Writes a timestamped `runs/<run-id>/run.log` for every step and produces a one-page `runs/<run-id>/morning-report.md` summarizing **Fixed**, **Risky**, **Failed**, and anything **Not Done**.
+
+## AI Tools Used
+
+- **Tirion** — Coding agent used to scaffold, implement, and test the repository.
+- **Omega** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`) — Governed agent harness and memory runtime.
+- **SonarQube** — Static code quality and security analysis reference.
+- **Gemini** — Underlying model powering the coding workflow.
+- **Muse** — Companion ideation and design workflow tool.

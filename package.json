@@ -1,0 +1,24 @@
+{
+  "name": "flutter-night-watch",
+  "version": "0.1.0",
+  "description": "Two AI agents that check a Flutter project overnight for outdated packages, security risks and code issues, fix the safe ones, and leave an honest morning report.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "scan": "node src/cli.js"
+  },
+  "keywords": [
+    "flutter",
+    "agents",
+    "night-watch",
+    "omega"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  }
+}
