@@ -35,6 +35,18 @@ Run tests:
 npm test
 ```
 
+## Omega Agents & Validation
+
+Scout and Fixer are genuine Omega agents defined by portable spec files:
+- **Scout (`scout.agent.json`)** — Scans the project and finds problems only.
+- **Fixer (`fixer.agent.json`)** — Receives findings from Scout one at a time, classifies them as safe or risky, applies safe fixes, and checkpoints progress to disk after every finding.
+
+### Validating Agent Specs with Omega CLI
+```sh
+npx omega validate --spec scout.agent.json
+npx omega validate --spec fixer.agent.json
+```
+
 ## Architecture (In Simple Words)
 
 1. **Scout (`src/scout.js`)** — Reads `pubspec.yaml` and all `.dart` files using deterministic rules (no LLM calls needed). It flags:

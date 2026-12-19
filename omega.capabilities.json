@@ -1,0 +1,20 @@
+{
+  "protocol": "omega-project-capabilities/v0",
+  "tools": [
+    {
+      "name": "terminal_read",
+      "description": "Read project files and output via terminal"
+    },
+    {
+      "name": "terminal_list",
+      "description": "List directory contents via terminal"
+    }
+  ],
+  "skills": [
+    {
+      "name": "repo-inspection",
+      "description": "Repository inspection skill",
+      "instructions": "Inspect repository files and structure."
+    }
+  ]
+}

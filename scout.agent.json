@@ -1,0 +1,24 @@
+{
+  "id": "scout",
+  "name": "Scout Agent",
+  "instructions": "Scan Flutter project for outdated packages, TODO comments, print calls, deprecated APIs, and security issues. Finds problems only.",
+  "model": "echo",
+  "description": "Deterministic static scout agent for Flutter Night Watch.",
+  "modalities": ["text", "file", "event"],
+  "tools": ["terminal_read", "terminal_list"],
+  "skills": ["repo-inspection"],
+  "guardrails": [
+    {
+      "id": "no-secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "severity": "block",
+      "builtin": "secrets"
+    }
+  ],
+  "sandbox": {
+    "mode": "local",
+    "root": ".omega/workspace",
+    "network": "none",
+    "timeoutMs": 120000
+  }
+}

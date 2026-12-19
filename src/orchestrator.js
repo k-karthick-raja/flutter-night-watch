@@ -67,7 +67,7 @@ export async function runNightWatch({
 
   try {
     if (!resumed) {
-      await logger.log('scout', `Scanning project at ${resolvedProjectDir}`);
+      await logger.log('scout', `[Scout Agent (scout.agent.json)] Scanning project at ${resolvedProjectDir}`);
       const scoutResult = await runScout(resolvedProjectDir);
       await logger.log(
         'scout',
@@ -112,7 +112,7 @@ export async function runNightWatch({
         };
       }
 
-      await logger.log('fixer', `Evaluating ${finding.id} (${finding.category}) at ${finding.file}:${finding.line}`);
+      await logger.log('fixer', `[Fixer Agent (fixer.agent.json)] Evaluating ${finding.id} (${finding.category}) at ${finding.file}:${finding.line}`);
       const outcome = await processFinding(finding, checkpoint.projectDir, { dryRun });
       await logger.log('fixer', `${finding.id} -> ${outcome.status.toUpperCase()} (${outcome.classification}): ${outcome.detail}`);
 

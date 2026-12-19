@@ -1,0 +1,29 @@
+{
+  "id": "fixer",
+  "name": "Fixer Agent",
+  "instructions": "Receive findings from Scout one at a time, classify each as safe or risky, automatically apply safe fixes, and report risky findings.",
+  "model": "echo",
+  "description": "Deterministic safety classifier and fixer agent for Flutter Night Watch.",
+  "modalities": ["text", "file", "event"],
+  "tools": ["terminal_read", "terminal_list"],
+  "skills": ["repo-inspection"],
+  "guardrails": [
+    {
+      "id": "no-secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "severity": "block",
+      "builtin": "secrets"
+    },
+    {
+      "id": "preserve-user-work",
+      "description": "Never revert unrelated user changes or delete unverified files.",
+      "severity": "warn"
+    }
+  ],
+  "sandbox": {
+    "mode": "local",
+    "root": ".omega/workspace",
+    "network": "none",
+    "timeoutMs": 120000
+  }
+}
