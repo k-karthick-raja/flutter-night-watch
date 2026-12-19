@@ -69,9 +69,16 @@ export async function runNightWatch({
     if (!resumed) {
       await logger.log('scout', `[Scout Agent (scout.agent.json)] Scanning project at ${resolvedProjectDir}`);
       const scoutResult = await runScout(resolvedProjectDir);
+      
+      // Check SonarQube quality gate: nothing merges/passes to main until quality gate passes
+      const qgStatus = scoutResult.stats?.sonarQualityGateStatus;
+      if (qgStatus && qgStatus !== 'OK' && qgStatus !== 'PASSED') {
+        await logger.log('scout', `[SonarQube Quality Gate] Status is ${qgStatus}. Nothing merges to main until quality gate passes.`);
+      }
+
       await logger.log(
         'scout',
-        `Scan complete: ${scoutResult.stats.totalFindings} findings across ${scoutResult.stats.dartFilesScanned} Dart files.`,
+        `Scan complete: ${scoutResult.stats.totalFindings} findings across ${scoutResult.stats.dartFilesScanned} Dart files. (SonarQube QG: ${qgStatus ?? 'N/A'})`,
       );
 
       checkpoint = createInitialCheckpoint({
@@ -148,6 +155,7 @@ export async function runNightWatch({
       completedAt,
       results: checkpoint.results,
       resumed,
+      sonarQualityGateStatus: checkpoint.scoutResult?.stats?.sonarQualityGateStatus,
     });
     await logger.log('report', `Morning report written to ${reportPath}`);
 

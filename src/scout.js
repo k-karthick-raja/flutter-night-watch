@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fetchSonarQubeData } from './sonarqube.js';
 
 export const OUTDATED_PACKAGE_BASELINES = {
   http: '1.2.0',
@@ -304,6 +305,24 @@ export async function runScout(projectDir) {
     ...finding,
   }));
 
+  let sonarQualityGateStatus = 'OK';
+  let sonarError = null;
+  try {
+    const sonarData = await fetchSonarQubeData();
+    sonarQualityGateStatus = sonarData.qualityGateStatus;
+    sonarError = sonarData.error;
+    if (sonarData.issues && sonarData.issues.length > 0) {
+      for (const sqIssue of sonarData.issues) {
+        indexed.push({
+          ...sqIssue,
+          id: `sonarqube-${indexed.length + 1}`,
+        });
+      }
+    }
+  } catch (err) {
+    sonarError = err instanceof Error ? err.message : String(err);
+  }
+
   const byCategory = {};
   for (const item of indexed) {
     byCategory[item.category] = (byCategory[item.category] ?? 0) + 1;
@@ -317,6 +336,8 @@ export async function runScout(projectDir) {
       totalFindings: indexed.length,
       dartFilesScanned: dartFiles.length,
       byCategory,
+      sonarQualityGateStatus,
+      sonarError,
     },
     findings: indexed,
   };

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-export function generateMorningReport({ runId, projectDir, startedAt, completedAt, results, resumed = false }) {
+export function generateMorningReport({ runId, projectDir, startedAt, completedAt, results, resumed = false, sonarQualityGateStatus = 'OK' }) {
   const fixed = results.filter((r) => r.status === 'fixed');
   const risky = results.filter((r) => r.status === 'risky');
   const failed = results.filter((r) => r.status === 'failed');
@@ -25,6 +25,11 @@ export function generateMorningReport({ runId, projectDir, startedAt, completedA
     `| Failed | ${failed.length} |`,
     ...(skipped.length > 0 ? [`| Skipped (Dry Run) | ${skipped.length} |`] : []),
     `| **Total Findings** | **${results.length}** |`,
+    '',
+    '## SonarQube & Merge Gate Status',
+    '',
+    `- **SonarQube Quality Gate Status:** ${sonarQualityGateStatus}`,
+    `- **Merge Status:** ${sonarQualityGateStatus === 'ERROR' || sonarQualityGateStatus === 'FAIL' ? 'BLOCKED (Quality gate has not passed)' : 'READY (Nothing merges to main until quality gate passes)'}`,
     '',
     '## Fixed (Safe)',
     '',

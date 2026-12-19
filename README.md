@@ -49,15 +49,17 @@ npx omega validate --spec fixer.agent.json
 
 ## Architecture (In Simple Words)
 
-1. **Scout (`src/scout.js`)** — Reads `pubspec.yaml` and all `.dart` files using deterministic rules (no LLM calls needed). It flags:
+1. **Scout (`src/scout.js`, `src/sonarqube.js`)** — Reads `pubspec.yaml`, all `.dart` files using deterministic rules, and open SonarQube Cloud issues for `k-karthick-raja_flutter-night-watch` via the SonarQube Cloud public API (`api/issues/search` and `api/qualitygates/project_status` with organization `k-karthick-raja`). It flags:
    - Outdated pub packages in `pubspec.yaml`
    - `TODO` comments
    - `print()` calls
    - Deprecated Flutter APIs (`RaisedButton`, `FlatButton`, `WillPopScope`, `ThemeData.accentColor`, etc.)
    - Four security patterns: hardcoded secrets/tokens, sensitive data in `print()`/logs, tokens stored in `SharedPreferences`, and plain `http://` endpoints.
+   - SonarQube Cloud issues and quality gate status.
 2. **Fixer (`src/fixer.js`)** — Classifies every finding as **safe** or **risky**:
-   - **Safe fixes** are applied automatically (removing sensitive or debug `print()` calls, upgrading `http://` to `https://`, moving a hardcoded demo secret to `String.fromEnvironment`).
+   - **Safe fixes** are applied automatically (removing sensitive or debug `print()` calls, upgrading `http://` to `https://`, moving a hardcoded demo secret to `String.fromEnvironment`). SonarQube findings hand off safe fixes to Tirion using `tirion --prompt` in headless permission mode for unattended night runs, tracking attempts so each finding is attempted exactly once.
    - **Risky findings** (token storage migration, package upgrades, deprecated UI/theme APIs, TODOs) are reported only and never auto-modified.
+   - **Merge Rule:** Nothing merges to `main` until the SonarQube quality gate passes. Safe fixes happen on a separate branch only.
 3. **Checkpointing (`src/checkpoint.js`)** — Saves `runs/<run-id>/checkpoint.json` atomically after every finding so an interrupted run can resume cleanly.
 4. **Omega Runtime & Memory (`src/orchestrator.js`)** — Hosts the run inside `@future-agi/omega-sdk`'s local governed harness (`defineHarness`) and records per-finding observations in `@future-agi/omega-memory` (`InMemoryMemoryStore`).
 5. **Logs & Morning Report (`src/logger.js`, `src/report.js`)** — Writes a timestamped `runs/<run-id>/run.log` for every step and produces a one-page `runs/<run-id>/morning-report.md` summarizing **Fixed**, **Risky**, **Failed**, and anything **Not Done**.
