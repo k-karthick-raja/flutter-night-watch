@@ -25,6 +25,20 @@ Or scan any Flutter project directory:
 node src/cli.js path/to/flutter_app
 ```
 
+## Night Run
+
+Run overnight with a duration (e.g. 6 hours) and scan interval (e.g. every 30 minutes):
+
+```sh
+node src/cli.js sample_app --duration 6 --interval 30
+```
+
+For a short test run (e.g. duration 0.05 hours / 3 minutes with 0.5 minute interval):
+
+```sh
+node src/cli.js sample_app --duration 0.05 --interval 0.5
+```
+
 Useful flags:
 - `--dry-run`: classify findings and generate the morning report without modifying files.
 - `--resume runs/<run-id>/checkpoint.json`: resume an interrupted run from the last saved finding without redoing finished work.

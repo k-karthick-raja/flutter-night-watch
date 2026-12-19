@@ -110,6 +110,51 @@ test('runNightWatch saves checkpoints after every finding and resumes without re
   }
 });
 
+test('runNightWatch supports duration and interval options for night runs', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'night-watch-night-'));
+  const projectCopy = path.join(tmpDir, 'app');
+  const runsDir = path.join(tmpDir, 'runs');
+
+  try {
+    await fs.mkdir(path.join(projectCopy, 'lib'), { recursive: true });
+    await fs.writeFile(
+      path.join(projectCopy, 'pubspec.yaml'),
+      'name: night_app\n',
+      'utf8',
+    );
+    await fs.writeFile(
+      path.join(projectCopy, 'lib', 'main.dart'),
+      "void main() { print('hello night runner'); }\n",
+      'utf8',
+    );
+
+    const result = await runNightWatch({
+      projectDir: projectCopy,
+      runsDir,
+      runId: 'test-night-run',
+      durationHours: 0.0001, // extremely short duration (~360ms)
+      scanIntervalMinutes: 0.001,
+      quiet: true,
+      useOmegaHarness: false,
+    });
+
+    assert.equal(result.status, 'completed');
+    assert.ok(result.logFilePath);
+    assert.ok(result.reportPath);
+
+    const logContent = await fs.readFile(result.logFilePath, 'utf8');
+    assert.match(logContent, /\[CYCLE\]/);
+    assert.match(logContent, /\[SCOUT\]/);
+    assert.match(logContent, /\[FIXER\]/);
+
+    const reportContent = await fs.readFile(result.reportPath, 'utf8');
+    assert.match(reportContent, /Flutter Night Watch — Morning Report/);
+    assert.match(reportContent, /Fixed \(Safe\)/);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test('runNightWatch integrates with Omega harness and produces runs/ artifacts', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'night-watch-omega-'));
   const projectCopy = path.join(tmpDir, 'app');
