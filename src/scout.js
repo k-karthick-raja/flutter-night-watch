@@ -280,7 +280,7 @@ async function collectDartFiles(dir) {
     }
   }
 
-  return files.sort();
+  return files.sort((a, b) => a.localeCompare(b));
 }
 
 export async function runScout(projectDir) {

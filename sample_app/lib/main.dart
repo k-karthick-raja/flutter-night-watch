@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
       body: Center(
         child: RaisedButton(
           onPressed: () async {
-            // [Night Watch] Removed print() call
+            // Replaced print() with a safe comment
             await authService.login('demo@example.com', 'demo-pass');
           },
           child: const Text('Sign In'),

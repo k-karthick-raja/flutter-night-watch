@@ -18,10 +18,10 @@ function parseArgs(argv) {
     } else if (arg === '--dry-run') {
       dryRun = true;
     } else if (arg === '--duration' && args[i + 1]) {
-      durationHours = parseFloat(args[i + 1]);
+      durationHours = Number.parseFloat(args[i + 1]);
       i += 1;
     } else if (arg === '--interval' && args[i + 1]) {
-      scanIntervalMinutes = parseFloat(args[i + 1]);
+      scanIntervalMinutes = Number.parseFloat(args[i + 1]);
       i += 1;
     } else if (arg === '--run-id' && args[i + 1]) {
       runId = args[i + 1];
