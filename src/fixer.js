@@ -202,7 +202,7 @@ export async function processFinding(finding, projectDir, { dryRun = false, atte
         classification: 'safe',
         status: 'fixed',
         action: fixAction,
-        detail: `Harmed off to Tirion headless successfully: ${finding.snippet}`,
+        detail: `Handed off to Tirion headless successfully: ${finding.snippet}`,
       };
     } catch (err) {
       return {
