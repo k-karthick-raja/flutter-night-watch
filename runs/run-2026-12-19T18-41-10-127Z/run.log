@@ -1,0 +1,112 @@
+[2026-12-19T18:41:10.155Z] [OMEGA] Started governed Omega harness in K:\Flutter\flutter-night-watch\runs\run-2026-12-19T18-41-10-127Z\.omega
+[2026-12-19T18:41:10.158Z] [CYCLE] --- Starting scan cycle 1 ---
+[2026-12-19T18:41:10.159Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 1)
+[2026-12-19T18:41:11.316Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T18:41:11.319Z] [CHECKPOINT] Saved checkpoint (0/12 findings processed).
+[2026-12-19T18:41:11.320Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-001 (outdated_package) at pubspec.yaml:12
+[2026-12-19T18:41:11.321Z] [FIXER] scout-001 -> RISKY (risky): Major package upgrade may introduce breaking API changes.
+[2026-12-19T18:41:11.324Z] [CHECKPOINT] Saved progress (1/12).
+[2026-12-19T18:41:11.434Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-002 (outdated_package) at pubspec.yaml:13
+[2026-12-19T18:41:11.435Z] [FIXER] scout-002 -> RISKY (risky): Package upgrade requires pub get and compatibility verification.
+[2026-12-19T18:41:11.437Z] [CHECKPOINT] Saved progress (2/12).
+[2026-12-19T18:41:11.536Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-003 (outdated_package) at pubspec.yaml:14
+[2026-12-19T18:41:11.537Z] [FIXER] scout-003 -> RISKY (risky): Major package upgrade may introduce breaking API changes.
+[2026-12-19T18:41:11.539Z] [CHECKPOINT] Saved progress (3/12).
+[2026-12-19T18:41:11.541Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-004 (todo) at lib/main.dart:13
+[2026-12-19T18:41:11.542Z] [FIXER] scout-004 -> RISKY (risky): TODO comments require developer context and should not be auto-resolved.
+[2026-12-19T18:41:11.543Z] [CHECKPOINT] Saved progress (4/12).
+[2026-12-19T18:41:11.545Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-005 (deprecated_api) at lib/main.dart:18
+[2026-12-19T18:41:11.546Z] [FIXER] scout-005 -> RISKY (risky): Replacing deprecated Flutter widgets/theme APIs may affect UI layout or behavior.
+[2026-12-19T18:41:11.547Z] [CHECKPOINT] Saved progress (5/12).
+[2026-12-19T18:41:11.549Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-006 (deprecated_api) at lib/main.dart:35
+[2026-12-19T18:41:11.550Z] [FIXER] scout-006 -> RISKY (risky): Replacing deprecated Flutter widgets/theme APIs may affect UI layout or behavior.
+[2026-12-19T18:41:11.551Z] [CHECKPOINT] Saved progress (6/12).
+[2026-12-19T18:41:11.553Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-007 (print_call) at lib/main.dart:37
+[2026-12-19T18:41:11.556Z] [FIXER] scout-007 -> FIXED (safe): Replaced print() call with a safe comment.
+[2026-12-19T18:41:11.558Z] [CHECKPOINT] Saved progress (7/12).
+[2026-12-19T18:41:11.559Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating scout-008 (security_shared_prefs_token) at lib/services/auth_service.dart:19
+[2026-12-19T18:41:11.560Z] [FIXER] scout-008 -> RISKY (risky): Migrating token storage from SharedPreferences to flutter_secure_storage touches auth and persistence.
+[2026-12-19T18:41:11.561Z] [CHECKPOINT] Saved progress (8/12).
+[2026-12-19T18:41:11.563Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating sonarqube-9 (sonarqube_issue) at src/cli.js:21
+[2026-12-19T18:41:44.974Z] [FIXER] sonarqube-9 -> FIXED (safe): Harmed off to Tirion headless successfully: Prefer `Number.parseFloat` over `parseFloat`.
+[2026-12-19T18:41:44.977Z] [CHECKPOINT] Saved progress (9/12).
+[2026-12-19T18:41:45.121Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating sonarqube-10 (sonarqube_issue) at src/cli.js:24
+[2026-12-19T18:42:19.112Z] [FIXER] sonarqube-10 -> FIXED (safe): Harmed off to Tirion headless successfully: Prefer `Number.parseFloat` over `parseFloat`.
+[2026-12-19T18:42:19.115Z] [CHECKPOINT] Saved progress (10/12).
+[2026-12-19T18:42:19.224Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating sonarqube-11 (sonarqube_issue) at sample_app/pubspec.yaml:1
+[2026-12-19T18:42:53.325Z] [FIXER] sonarqube-11 -> FIXED (safe): Harmed off to Tirion headless successfully: Dependency versions are not predictable if the lock file (pubspec.lock) is missing.
+[2026-12-19T18:42:53.327Z] [CHECKPOINT] Saved progress (11/12).
+[2026-12-19T18:42:53.329Z] [FIXER] [Fixer Agent (fixer.agent.json)] Evaluating sonarqube-12 (sonarqube_issue) at src/scout.js:283
+[2026-12-19T18:43:28.643Z] [FIXER] sonarqube-12 -> FIXED (safe): Harmed off to Tirion headless successfully: Provide a compare function to avoid sorting elements alphabetically.
+[2026-12-19T18:43:28.645Z] [CHECKPOINT] Saved progress (12/12).
+[2026-12-19T18:43:28.648Z] [CYCLE] Cycle 1 finished. Processed 12 new findings.
+[2026-12-19T18:43:28.648Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T19:13:28.662Z] [CYCLE] --- Starting scan cycle 2 ---
+[2026-12-19T19:13:28.665Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 2)
+[2026-12-19T19:13:29.577Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T19:13:29.583Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T19:13:29.584Z] [CYCLE] Cycle 2 finished. Processed 0 new findings.
+[2026-12-19T19:13:29.586Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T19:43:29.602Z] [CYCLE] --- Starting scan cycle 3 ---
+[2026-12-19T19:43:29.605Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 3)
+[2026-12-19T19:43:30.509Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T19:43:30.515Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T19:43:30.518Z] [CYCLE] Cycle 3 finished. Processed 0 new findings.
+[2026-12-19T19:43:30.520Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T20:13:30.524Z] [CYCLE] --- Starting scan cycle 4 ---
+[2026-12-19T20:13:30.526Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 4)
+[2026-12-19T20:13:31.486Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T20:13:31.494Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T20:13:31.496Z] [CYCLE] Cycle 4 finished. Processed 0 new findings.
+[2026-12-19T20:13:31.498Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T20:43:31.509Z] [CYCLE] --- Starting scan cycle 5 ---
+[2026-12-19T20:43:31.511Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 5)
+[2026-12-19T20:43:32.865Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T20:43:32.871Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T20:43:32.873Z] [CYCLE] Cycle 5 finished. Processed 0 new findings.
+[2026-12-19T20:43:32.875Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T21:13:32.878Z] [CYCLE] --- Starting scan cycle 6 ---
+[2026-12-19T21:13:32.881Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 6)
+[2026-12-19T21:13:33.832Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T21:13:33.839Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T21:13:33.841Z] [CYCLE] Cycle 6 finished. Processed 0 new findings.
+[2026-12-19T21:13:33.842Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T21:43:33.856Z] [CYCLE] --- Starting scan cycle 7 ---
+[2026-12-19T21:43:33.860Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 7)
+[2026-12-19T21:43:34.826Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T21:43:34.833Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T21:43:34.835Z] [CYCLE] Cycle 7 finished. Processed 0 new findings.
+[2026-12-19T21:43:34.836Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T22:13:34.838Z] [CYCLE] --- Starting scan cycle 8 ---
+[2026-12-19T22:13:34.839Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 8)
+[2026-12-19T22:13:35.675Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T22:13:35.678Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T22:13:35.679Z] [CYCLE] Cycle 8 finished. Processed 0 new findings.
+[2026-12-19T22:13:35.680Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T22:43:35.682Z] [CYCLE] --- Starting scan cycle 9 ---
+[2026-12-19T22:43:35.684Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 9)
+[2026-12-19T22:43:36.615Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T22:43:36.621Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T22:43:36.623Z] [CYCLE] Cycle 9 finished. Processed 0 new findings.
+[2026-12-19T22:43:36.625Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T23:13:36.626Z] [CYCLE] --- Starting scan cycle 10 ---
+[2026-12-19T23:13:36.628Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 10)
+[2026-12-19T23:13:37.530Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T23:13:37.534Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T23:13:37.535Z] [CYCLE] Cycle 10 finished. Processed 0 new findings.
+[2026-12-19T23:13:37.536Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-19T23:43:37.548Z] [CYCLE] --- Starting scan cycle 11 ---
+[2026-12-19T23:43:37.550Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 11)
+[2026-12-19T23:43:38.493Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-19T23:43:38.499Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-19T23:43:38.501Z] [CYCLE] Cycle 11 finished. Processed 0 new findings.
+[2026-12-19T23:43:38.504Z] [CYCLE] Waiting 1800.0s until next scan cycle...
+[2026-12-20T00:13:38.513Z] [CYCLE] --- Starting scan cycle 12 ---
+[2026-12-20T00:13:38.514Z] [SCOUT] [Scout Agent (scout.agent.json)] Scanning project at K:\Flutter\flutter-night-watch\sample_app (cycle 12)
+[2026-12-20T00:13:39.495Z] [SCOUT] Scan complete: 12 findings across 2 Dart files. (SonarQube QG: OK)
+[2026-12-20T00:13:39.497Z] [CHECKPOINT] Saved checkpoint (12/12 findings processed).
+[2026-12-20T00:13:39.498Z] [CYCLE] Cycle 12 finished. Processed 0 new findings.
+[2026-12-20T00:13:39.499Z] [CYCLE] Waiting 1650.7s until next scan cycle...
+[2026-12-20T00:41:10.167Z] [RUN] Run duration reached after sleep. Ending run.
+[2026-12-20T00:41:10.175Z] [REPORT] Morning report written to K:\Flutter\flutter-night-watch\runs\run-2026-12-19T18-41-10-127Z\morning-report.md
+[2026-12-20T00:41:10.177Z] [OMEGA] Stopped Omega harness.
