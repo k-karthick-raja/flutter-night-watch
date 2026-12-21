@@ -2,6 +2,19 @@
 
 Two AI agents that check a Flutter project overnight for outdated packages, security risks and code issues, fix the safe ones, and leave an honest morning report.
 
+## Proof from the real night run
+
+I slept. My agents worked for 6 hours (12:11 AM to 6:11 AM IST, 20 Dec 2026).
+
+- 12 findings: 5 safe fixes applied, 7 risky findings reported and not touched, 0 failed
+- SonarQube Quality Gate: passed
+- Safe fixes merged only after the quality gate passed
+
+- [Morning report](MORNING-REPORT.md)
+- [Demo video (1:53)](https://youtu.be/1FSBTpDX1bI)
+- [6-hour run log](runs/run-2026-12-19T18-41-10-127Z/run.log)
+- [SonarQube project](https://sonarcloud.io/project/overview?id=k-karthick-raja_flutter-night-watch)
+
 ## Setup
 
 Requires **Node.js >= 22.18.0**.
